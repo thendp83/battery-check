@@ -11,7 +11,20 @@
 <meta property="og:title" content="배터리 체크 — 미끼 뺀 진짜 최저가">
 <meta property="og:description" content="차종·규격별 차량 배터리 L/R 극성, 공구·반납 차액 포함 실결제액, 최저가 함정 감시 (베타)">
 <meta property="og:url" content="https://thendp83.github.io/battery-check/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://thendp83.github.io/battery-check/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="배터리 체크 — 미끼 뺀 진짜 최저가 · 71종 규격·함정 장부 (베타)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="배터리 체크 — 미끼 뺀 진짜 최저가">
+<meta name="twitter:description" content="차종·규격별 차량 배터리 L/R 극성, 공구·반납 차액 포함 실결제액, 최저가 함정 감시 (베타)">
+<meta name="twitter:image" content="https://thendp83.github.io/battery-check/og-image.png">
+<meta name="twitter:image:alt" content="배터리 체크 — 미끼 뺀 진짜 최저가 · 71종 규격·함정 장부 (베타)">
+<meta name="theme-color" content="#F4F1EA">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="180x180" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <style>
 :root {
   --paper: #F4F1EA;
@@ -293,6 +306,23 @@ body {
 .chk-text { font-size: 13px; }
 
 .btn-more { width: 100%; appearance: none; border: 1px solid var(--rule); background: transparent; color: var(--ink); min-height: 40px; font-family: var(--mono); font-size: 12px; font-weight: 700; cursor: pointer; margin-top: 4px; }
+/* 07. 자가교체 필수 공구 · 관리템 */
+.gear-block { border-bottom: 1.5px solid var(--rule); }
+.gear-note { margin: -2px 0 10px; font-size: 12px; color: var(--ink-soft); }
+.gear-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.gear-card { display: flex; flex-direction: column; gap: 5px; padding: 10px 11px; border: 1px dashed var(--rule); background: transparent; }
+.gear-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.gear-no { font-family: var(--mono); font-size: 10.5px; font-weight: 800; color: var(--stamp); letter-spacing: 0.04em; }
+.gear-name { margin: 0; font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35; }
+.gear-why { margin: 0; font-size: 12px; color: var(--ink-soft); line-height: 1.45; }
+.gear-spec { font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); letter-spacing: -0.01em; }
+.gear-go { align-self: flex-start; margin-top: 2px; }
+.gear-disclosure { margin: 10px 0 0; padding-top: 8px; border-top: 1px dashed var(--rule-soft); font-size: 11px; color: var(--ink-faint); line-height: 1.5; }
+.gear-disclosure[hidden] { display: none; }
+@media (max-width: 480px) {
+  .gear-list { grid-template-columns: 1fr; }
+}
+
 .footer { margin: 18px 0 0; font-size: 11.5px; color: var(--ink-faint); line-height: 1.5; text-align: center; }
 
 @media (max-width: 480px) {
@@ -436,6 +466,16 @@ body {
     <div id="check-list"></div>
   </section>
 
+  <section class="block gear-block" id="gear-block" aria-label="자가교체 필수 공구 및 관리템">
+    <div class="block-head">
+      <h2 class="block-title">07. 자가교체 필수 공구 · 관리템</h2>
+      <span class="block-kicker">참고 아이템 가이드</span>
+    </div>
+    <p class="gear-note">자가교체 난이도와 필요한 공구는 차종·트림마다 다릅니다. 작업 전 차량 설명서와 안전 수칙을 확인하세요.</p>
+    <div id="gear-list" class="gear-list"></div>
+    <div id="gear-disclosure" class="gear-disclosure" hidden></div>
+  </section>
+
   <p class="footer">
     2026-12-29 기준 국내·수입 신형+구형 71종 규격 및 21개 규격 실가격(다나와·에누리·네이버 쇼핑) 기반.<br>
     실제 장착 전 보닛·트렁크 순정 라벨(Ah·L/R·AGM 여부)과 받침대 치수를 꼭 한 번 더 확인하세요.<br>
@@ -466,6 +506,34 @@ const ALIASES = {
   '씨클래스': ['c클래스'],
   '쌍용': ['kgm']
 };
+
+// 07. 자가교체 필수 공구 · 관리템
+// 쿠팡 파트너스 링크를 받으면 아래 PARTNERS_LINKS 값에 URL만 채우면 해당 카드의
+// '쿠팡에서 보기' 버튼과 하단 파트너스 고지 문구가 자동으로 나타난다. (빈 문자열이면 버튼·고지 숨김)
+const PARTNERS_LINKS = { socket: '', gloves: '', charger: '', obd: '' };
+const PARTNERS_DISCLOSURE = '이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다. 상품 가격·재고는 구매 시점에 판매처에서 확인하세요.';
+const GEAR_ITEMS = [
+  {
+    key: 'socket', no: '01',
+    name: '10mm · 13mm 복스 · T렌치 세트', tag: '필수', tagClass: 'tag-stamp', spec: '10mm · 13mm · T렌치',
+    why: '터미널 클램프 너트(보통 10mm)와 고정 브래킷(13mm 전후)을 풀 때 필요합니다. 트렁크·하부처럼 좁은 곳은 T렌치가 편합니다.'
+  },
+  {
+    key: 'gloves', no: '02',
+    name: '절연 · 미끄럼방지 작업 장갑', tag: '필수', tagClass: 'tag-stamp', spec: '절연 · 미끄럼방지',
+    why: '(+)·(-) 단자가 금속 공구로 동시에 닿으면 합선(쇼트)됩니다. 절연 코팅 장갑으로 손 보호와 합선 예방을 같이 챙기세요.'
+  },
+  {
+    key: 'charger', no: '03',
+    name: 'AGM 스마트 충전기 (CTEK 등)', tag: '권장', tagClass: 'tag-ok', spec: 'AGM 전용 모드',
+    why: '짧은 주행 후 보충 충전이나 방전된 배터리 회복에 씁니다. AGM·EFB 전용 모드를 지원하는 스마트 충전기를 고르세요.'
+  },
+  {
+    key: 'obd', no: '04',
+    name: 'OBD2 배터리 교체 등록 스캐너', tag: '차종별', tagClass: 'tag-amber', spec: 'OBD2 · BMS 등록',
+    why: '배터리 교체 이력(BMS) 등록이나 용량 변경 코딩이 필요한 차종에 씁니다. 필요 여부는 위 01의 차종 결과 배지에서 확인하세요.'
+  }
+];
 
 const QUICK_LABELS = ['AGM60', 'AGM70', 'AGM80', 'AGM95', 'AGM105', 'AGM80R', 'DIN60L', 'DIN74L', 'DIN90L', 'MF80L', 'MF90R'];
 
@@ -1075,6 +1143,29 @@ function renderTraps() {
   }
 }
 
+function renderGear() {
+  const list = document.getElementById('gear-list');
+  if (!list) return;
+  list.innerHTML = GEAR_ITEMS.map(g => {
+    const url = (PARTNERS_LINKS[g.key] || '').trim();
+    const link = url ? `<a class="btn-go gear-go" href="${url}" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a>` : '';
+    return `
+      <div class="gear-card">
+        <div class="gear-top"><span class="gear-no">${g.no}</span><span class="tag ${g.tagClass}">${g.tag}</span></div>
+        <h3 class="gear-name">${g.name}</h3>
+        <p class="gear-why">${g.why}</p>
+        <div class="gear-spec">${g.spec}</div>
+        ${link}
+      </div>`;
+  }).join('');
+  const hasAny = GEAR_ITEMS.some(g => (PARTNERS_LINKS[g.key] || '').trim());
+  const disc = document.getElementById('gear-disclosure');
+  if (disc) {
+    disc.hidden = !hasAny;
+    disc.textContent = hasAny ? PARTNERS_DISCLOSURE : '';
+  }
+}
+
 function renderChecks(car) {
   const baseChecks = [
     '주문 전 보닛·트렁크 순정 배터리 라벨(Ah · AGM 여부 · L/R) 실물 확인',
@@ -1119,6 +1210,7 @@ function renderAll() {
   renderNotes();
   renderTraps();
   renderChecks(car);
+  renderGear();
 }
 
 document.getElementById('search').addEventListener('input', e => renderChips(e.target.value));
