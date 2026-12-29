@@ -114,6 +114,19 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .btn-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:11px;font-size:12.5px;font-weight:700;color:var(--ink-2);text-decoration:none;background:#fff;white-space:nowrap}
 .btn-link.primary{border-color:var(--blue-line);background:var(--blue-soft);color:var(--blue-d);font-weight:800}
 
+/* ── 첫 화면 안내 카드 ───────────────────────────────── */
+.intro-card{max-width:640px;margin:20px auto 0;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.intro-hero-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 45%;background:#E2E8F0}
+.intro-body{padding:18px 20px 20px}
+.intro-points{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.intro-points li{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink-2);line-height:1.45}
+.intro-dot{width:6px;height:6px;border-radius:999px;background:var(--blue);flex-shrink:0}
+.intro-div{height:1px;background:var(--line-soft);margin:15px 0}
+.intro-qlabel{font-size:12px;font-weight:800;color:var(--muted);margin:0 0 9px}
+.intro-chips{display:flex;flex-wrap:wrap;gap:7px}
+.intro-chips .chip{min-height:38px;padding:5px 11px;font-size:12.5px}
+.intro-chips .chip.spec-chip{background:var(--bg);border-color:var(--line);color:var(--ink-2)}
+
 /* ── 요약 칩 · 용량 세그먼트 ──────────────────────────── */
 .summary-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-top:16px}
 .summary-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
@@ -369,8 +382,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 <main class="wrap">
   <section id="view-deals" role="tabpanel" aria-label="최저가 목록">
     <div class="hero">
-      <h1>차종별 배터리 진짜 최저가</h1>
-      <p>배송비·공구·폐배터리 반납까지 다 합친 실결제액</p>
+      <h1>눈속임 없는 배터리 최저가</h1>
+      <p>배송비·공구·반납 차액까지 다 합친 실결제액.<br>차량 모델이나 배터리 규격으로 검색해 보세요.</p>
     </div>
 
     <div class="searchbar">
@@ -385,7 +398,32 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
       </button>
     </div>
 
-    <div class="summary-row">
+    <div id="intro-card" class="intro-card">
+      <img class="intro-hero-img" src="hero-battery.jpg" alt="자동차 보닛을 열고 배터리를 점검하는 모습" width="1200" height="675">
+      <div class="intro-body">
+        <ul class="intro-points">
+          <li><span class="intro-dot"></span><span>배송비 · 공구 · 폐배터리 반납 차액까지 싹 합산</span></li>
+          <li><span class="intro-dot"></span><span>R형 단자 · DIN 오매칭 · 장기재고 함정 자동 제외</span></li>
+          <li><span class="intro-dot"></span><span>국내·수입 인기 71종 · 21개 규격 지원</span></li>
+        </ul>
+        <div class="intro-div"></div>
+        <p class="intro-qlabel">자주 찾는 차종 · 규격</p>
+        <div class="intro-chips">
+          <button type="button" class="chip" data-quick-car="grandeur-ig">그랜저 IG</button>
+          <button type="button" class="chip" data-quick-car="sorento-mq4">쏘렌토 MQ4</button>
+          <button type="button" class="chip" data-quick-car="santafe-tm">싼타페 TM</button>
+          <button type="button" class="chip" data-quick-car="avante-cn7">아반떼 CN7</button>
+          <button type="button" class="chip" data-quick-car="gv70-jk1">GV70</button>
+          <button type="button" class="chip" data-quick-car="bmw-6gt-g32">BMW 6GT (G32)</button>
+          <button type="button" class="chip spec-chip" data-quick-spec="AGM70">AGM70</button>
+          <button type="button" class="chip spec-chip" data-quick-spec="AGM80">AGM80</button>
+          <button type="button" class="chip spec-chip" data-quick-spec="AGM80R">AGM80R</button>
+          <button type="button" class="chip spec-chip" data-quick-spec="AGM105">AGM105</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="summary-row" class="summary-row" hidden>
       <div id="summary-chips" class="summary-chips"></div>
       <button type="button" id="btn-spec" class="btn-ghost">단자·규격</button>
     </div>
@@ -578,7 +616,7 @@ const SPEC_FAMILIES = [
 ];
 
 const DEFAULTS = {
-  view: 'deals', findMode: 'car', specFamily: 'AGM',
+  view: 'deals', hasSelection: false, findMode: 'car', specFamily: 'AGM',
   maker: 'bmw', carId: 'bmw-6gt-g32', manualSpec: null, variantIdx: 0, selectedAh: '105Ah',
   mode: 'diy', ret: 'yes', tool: 'include', shipMode: 'included', memberships: [], showCard: false, openOfferIdx: null
 };
@@ -811,8 +849,8 @@ function matchQuery(car, q) {
 
 function filterCount() {
   const car = getCar(), v = getVariant(car);
-  let n = 1;
-  if (!state.manualSpec) {
+  let n = state.hasSelection ? 1 : 0;
+  if (state.hasSelection && !state.manualSpec) {
     const steps = (car.fitRange && car.fitRange.steps) || [];
     const a = activeStepAh(car, v);
     if (steps.length > 1 && a && a !== steps[0].ah) n++;
@@ -833,7 +871,10 @@ function renderHeader() {
   document.getElementById('tab-guide').setAttribute('aria-selected', isDeals ? 'false' : 'true');
   document.getElementById('view-deals').hidden = !isDeals;
   document.getElementById('view-guide').hidden = isDeals;
-  document.getElementById('filter-count').textContent = String(filterCount());
+  const fc = filterCount();
+  const fbadge = document.getElementById('filter-count');
+  fbadge.textContent = String(fc);
+  fbadge.hidden = fc === 0;
 }
 
 function renderSummary(car, v) {
@@ -1338,10 +1379,19 @@ function closeModals() {
 
 function renderAll() {
   const car = getCar(), v = getVariant(car), catKey = currentCatKey(car, v);
+  const show = !!state.hasSelection;
   renderHeader();
-  renderSummary(car, v);
-  renderFitRow(car, v);
-  renderResults(car, v, catKey);
+  document.getElementById('intro-card').hidden = show;
+  document.getElementById('summary-row').hidden = !show;
+  if (show) {
+    renderSummary(car, v);
+    renderFitRow(car, v);
+    renderResults(car, v, catKey);
+  } else {
+    document.getElementById('fit-row').hidden = true;
+    document.getElementById('hev-banner').hidden = true;
+    document.getElementById('results').hidden = true;
+  }
   renderGuide(car, v, catKey);
   document.getElementById('filter-modal').hidden = !state.filterOpen;
   document.getElementById('spec-modal').hidden = !state.specOpen;
@@ -1365,6 +1415,7 @@ window.addEventListener('resize', syncPlaceholder);
 function pickCar(cid) {
   const car = DB.cars.find(c => c.id === cid);
   if (!car) return;
+  state.hasSelection = true;
   state.manualSpec = null;
   state.maker = car.maker; state.carId = car.id;
   state.variantIdx = 0; state.selectedAh = null; state.openOfferIdx = null;
@@ -1375,6 +1426,7 @@ function pickCar(cid) {
 }
 function pickSpec(key) {
   if (!DB.catalog[key]) return;
+  state.hasSelection = true;
   state.manualSpec = key;
   state.specFamily = key.startsWith('AGM') ? 'AGM' : (key.startsWith('DIN') ? 'DIN' : 'MF');
   state.openOfferIdx = null;
@@ -1470,10 +1522,13 @@ document.getElementById('btn-reset').onclick = () => {
   if (b) b.scrollTop = 0;
 };
 document.getElementById('btn-apply').onclick = () => {
+  state.hasSelection = true;
   closeModals();
   const el = document.getElementById('results');
   setTimeout(() => { if (el && !el.hidden) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
 };
+document.querySelectorAll('[data-quick-car]').forEach(b => { b.onclick = () => pickCar(b.dataset.quickCar); });
+document.querySelectorAll('[data-quick-spec]').forEach(b => { b.onclick = () => pickSpec(b.dataset.quickSpec); });
 document.querySelectorAll('[data-close]').forEach(el => { el.onclick = closeModals; });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && (state.filterOpen || state.specOpen)) closeModals();
