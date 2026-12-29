@@ -406,7 +406,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
         <ul class="intro-points">
           <li><span class="intro-dot"></span><span>배송비 · 공구 · 폐배터리 반납 차액까지 싹 합산</span></li>
           <li><span class="intro-dot"></span><span>R형 단자 · DIN 오매칭 · 장기재고 함정 자동 제외</span></li>
-          <li><span class="intro-dot"></span><span>국내·수입 인기 71종 · 21개 규격 지원</span></li>
+          <li><span class="intro-dot"></span><span id="intro-count">국내·수입 인기 73종 · 21개 규격 지원</span></li>
         </ul>
         <div class="intro-div"></div>
         <p class="intro-qlabel">자주 찾는 차종 · 규격</p>
@@ -866,6 +866,8 @@ function filterCount() {
 }
 
 function renderHeader() {
+  const ic = document.getElementById('intro-count');
+  if (ic) ic.textContent = `국내·수입 인기 ${DATA_COUNTS.cars}종 · ${DATA_COUNTS.specs}개 규격 지원`;
   const isDeals = state.view === 'deals';
   document.getElementById('tab-deals').classList.toggle('active', isDeals);
   document.getElementById('tab-guide').classList.toggle('active', !isDeals);
