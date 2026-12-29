@@ -580,9 +580,9 @@ const SPEC_FAMILIES = [
 const DEFAULTS = {
   view: 'deals', findMode: 'car', specFamily: 'AGM',
   maker: 'bmw', carId: 'bmw-6gt-g32', manualSpec: null, variantIdx: 0, selectedAh: '105Ah',
-  mode: 'diy', ret: 'yes', tool: 'include', shipMode: 'included', membership: 'none', showCard: false, openOfferIdx: null
+  mode: 'diy', ret: 'yes', tool: 'include', shipMode: 'included', memberships: [], showCard: false, openOfferIdx: null
 };
-let state = Object.assign({}, DEFAULTS);
+let state = Object.assign({}, DEFAULTS, { memberships: [] });
 state.filterOpen = false;
 state.specOpen = false;
 
@@ -752,7 +752,7 @@ function calcOffer(o, s) {
   if (state.ret === 'no' && base.noReturnExtra) { itemOnly += base.noReturnExtra; lines.push(['폐배터리 미반납', base.noReturnExtra]); }
   lines.push(['배송비', shipFee]);
   const cash = itemOnly + shipFee;
-  const pts = state.membership === 'nplus' ? Math.floor(itemOnly * 0.05) : 0;
+  const pts = state.memberships.includes('nplus') ? Math.floor(itemOnly * 0.05) : 0;
   return { cash, itemOnly, shipFee, pts, net: cash - pts, lines };
 }
 
@@ -820,7 +820,7 @@ function filterCount() {
   if (state.mode !== 'diy') n++;
   if (state.ret !== 'yes') n++;
   if (state.tool !== 'include') n++;
-  if (state.membership !== 'none') n++;
+  if (state.memberships.length > 0) n++;
   if (state.shipMode !== 'included') n++;
   return n;
 }
@@ -854,7 +854,7 @@ function renderSummary(car, v) {
   }
   chips.push([(state.ret === 'yes' ? '반납' : '미반납') + ' · ' + (state.mode === 'diy' ? '자가교체' : '출장장착')]);
   chips.push(['배송비 ' + (state.shipMode === 'included' ? '포함' : '별도')]);
-  if (state.membership !== 'none') chips.push(['멤버십 ' + (MILE_LABEL[state.membership] || state.membership)]);
+  if (state.memberships.length > 0) chips.push(['멤버십 ' + state.memberships.map(m => MILE_LABEL[m] || m).join('·')]);
   if (state.tool !== 'include') chips.push(['공구 미대여']);
   document.getElementById('summary-chips').innerHTML = chips.map(([t, cls]) => `<span class="schip ${cls || ''}">${esc(t)}</span>`).join('');
   document.getElementById('btn-spec').textContent = '단자·규격';
@@ -892,7 +892,7 @@ function cardHtml(item, rankI, catKey, openIdx) {
       breakdown = breakdownText(c);
     }
   }
-  const netLine = (state.membership === 'nplus' && c.pts > 0) ? `<div class="net-line">체감가 ${won(c.net)}원</div>` : '';
+  const netLine = (state.memberships.includes('nplus') && c.pts > 0) ? `<div class="net-line">체감가 ${won(c.net)}원</div>` : '';
   const cardNote = (state.showCard && typeof o.diyBase === 'number' && o.diyBase >= 150000) ? `<div class="card-extra">조건부 · 제휴카드(현대Ed.3 등) 최대 적립은 별도 조건</div>` : '';
   const drawer = isOpen ? drawerHtml(o, c, s) : '';
   return `<article class="offer ${isBest ? 'best' : ''} ${isOpen ? 'open' : ''}">
@@ -924,7 +924,7 @@ function drawerHtml(o, c, bestSeller) {
     ? o.sellers.map(x => ({ name: x.name, base: x }))
     : [{ name: o.seller, base: o }];
   const receiptRows = c.lines.map(([k, val]) => `<div class="r-row"><span>${esc(k)}</span><span>${won(val)}원</span></div>`).join('');
-  const netRows = (state.membership === 'nplus' && c.pts > 0)
+  const netRows = (state.memberships.includes('nplus') && c.pts > 0)
     ? `<div class="r-row r-net"><span>N+멤버십 적립(5%) 예상</span><span>-${won(c.pts)}원</span></div><div class="r-row r-net"><span>적립 체감가</span><span>${won(c.net)}원</span></div>`
     : '';
   const bestName = (bestSeller && (bestSeller.name || bestSeller.seller)) || o.seller || '';
@@ -1283,15 +1283,37 @@ function renderFilterOptions() {
     universe: `<div class="mem-tip" style="background:var(--amber-soft);border:1px solid var(--amber-line);color:var(--amber)"><b>신세계 유니버스 팁:</b> G마켓·옥션 판매처가 자주 최저가로 뜹니다. 빅스마일/월간 5~10% 쿠폰·스마일카드 적용 여부를 결제창에서 확인하세요.</div>`,
     wow: `<div class="mem-tip" style="background:var(--red-soft);border:1px solid var(--red-line);color:var(--red-text)"><b>쿠팡 와우 주의:</b> 배터리는 판매자배송이 많아 와우 무료배송 제외가 잦습니다. 특히 R형·AGM95L 오매칭 표기를 꼭 재확인하세요.</div>`
   };
+  const memButtons = `<div class="opt-seg">`
+    + `<button type="button" data-mem="none" class="${state.memberships.length === 0 ? 'active' : ''}" aria-pressed="${state.memberships.length === 0 ? 'true' : 'false'}">없음</button>`
+    + [['nplus', 'N+'], ['universe', '유니버스'], ['wow', '와우']].map(([val, lbl]) => {
+      const on = state.memberships.includes(val);
+      return `<button type="button" data-mem="${val}" class="${on ? 'active' : ''}" aria-pressed="${on ? 'true' : 'false'}">${lbl}</button>`;
+    }).join('')
+    + `</div>`;
+  const memTips = state.memberships.map(m => tips[m] || '').join('');
   document.getElementById('f-opts').innerHTML = `
     <div class="opt"><div class="opt-t">교체 방식</div><div class="opt-s">자가교체는 배송비 합산, 출장장착은 장착비 포함가</div>${segButtons('mode', [['diy', '자가교체'], ['visit', '출장장착']])}</div>
     <div class="opt"><div class="opt-t">폐배터리 반납</div><div class="opt-s">순정 용량 기준 차액 반영</div>${segButtons('ret', [['yes', '반납'], ['no', '미반납']])}</div>
     <div class="opt"><div class="opt-t">공구 대여</div><div class="opt-s">판매처에 표기된 대여 추가금 반영</div>${segButtons('tool', [['include', '대여 포함'], ['exclude', '대여 안 함']])}</div>
-    <div class="opt"><div class="opt-t">내 멤버십</div><div class="opt-s">적립·쿠폰·배송 팁 반영 (체감가는 참고용)</div>${segButtons('membership', [['none', '없음'], ['nplus', 'N+'], ['universe', '유니버스'], ['wow', '와우']])}${tips[state.membership] || ''}</div>
+    <div class="opt"><div class="opt-t">내 멤버십</div><div class="opt-s">여러 개 선택 가능 · 적립·쿠폰·배송 팁 반영 (체감가는 참고용)</div>${memButtons}${memTips}</div>
     <div class="opt"><div class="opt-t">배송비 표기</div><div class="opt-s">합계로 볼지, 상품가와 분리해 볼지</div>${segButtons('shipMode', [['included', '합쳐서'], ['separate', '따로 보기']])}</div>
     <div class="opt"><div class="opt-t">제휴카드 조건부 표시</div><div class="opt-s">카드 적립 조건은 별도라는 안내를 카드에 표시</div><div class="opt-seg"><button type="button" data-card="1" class="${state.showCard ? 'active' : ''}" aria-pressed="${state.showCard ? 'true' : 'false'}">${state.showCard ? '표시 중' : '표시하기'}</button></div></div>`;
   document.querySelectorAll('#f-opts [data-opt]').forEach(b => {
     b.onclick = () => { state[b.dataset.opt] = b.dataset.val; state.openOfferIdx = null; renderAll(); };
+  });
+  document.querySelectorAll('#f-opts [data-mem]').forEach(b => {
+    b.onclick = () => {
+      const m = b.dataset.mem;
+      if (m === 'none') {
+        state.memberships = [];
+      } else {
+        const i = state.memberships.indexOf(m);
+        if (i >= 0) state.memberships.splice(i, 1);
+        else state.memberships.push(m);
+      }
+      state.openOfferIdx = null;
+      renderAll();
+    };
   });
   document.querySelectorAll('#f-opts [data-card]').forEach(b => {
     b.onclick = () => { state.showCard = !state.showCard; renderAll(); };
@@ -1438,7 +1460,7 @@ document.getElementById('ftab-spec').onclick = () => {
 };
 document.getElementById('btn-reset').onclick = () => {
   const keepView = state.view;
-  state = Object.assign({}, DEFAULTS, { view: keepView });
+  state = Object.assign({}, DEFAULTS, { view: keepView, memberships: [] });
   state.filterOpen = true; state.specOpen = false;
   const dc = DB.cars.find(c => c.id === state.carId);
   if (dc) state.maker = dc.maker;
