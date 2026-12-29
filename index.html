@@ -71,7 +71,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 
 /* ── 상단 헤더 ───────────────────────────────────────── */
 .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
-.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:8px;height:60px}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:8px;height:60px;padding-top:0;padding-bottom:0}
 .brand{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;color:var(--ink)}
 .brand-ico{flex-shrink:0;display:block}
 .ver{font-size:10.5px;font-weight:800;color:var(--blue-d);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:999px;padding:1px 6px;letter-spacing:.02em;line-height:1.4}
@@ -327,6 +327,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 }
 @media (max-width:480px){
   .wrap{padding:0 16px calc(36px + env(safe-area-inset-bottom))}
+  .topbar-in{padding-top:0;padding-bottom:0}
   .hero{padding:24px 2px 16px}
   .hero h1{font-size:24px}
   .hero p{font-size:13px}
