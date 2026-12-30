@@ -5,11 +5,11 @@
 
 ## 구성
 
-- `index.html` — 교체각 **V3.0** (배터리 **136종** · 19개 제조사, 타이어 34종) + 상단 `[배터리 | 타이어 | 후기·질문 | 가이드]` 4탭.
-  - **배터리**: 미니 컨트리맨 R60(AGM70)·F60(AGM80) 추가(136종), `다나와·네이버` 판매처 비교 줄, 뉴/올 뉴 카렌스.
+- `index.html` — 교체각 **V3.0** (배터리 **137종** · 19개 제조사, 타이어 34종) + 상단 `[배터리 | 타이어 | 후기·질문 | 가이드]` 4탭.
+  - **배터리**: BMW Z4(G29 · AGM80·AGM95) 추가(137종), 미니 컨트리맨 R60(AGM70)·F60(AGM80), `다나와·네이버` 판매처 비교 줄, 뉴/올 뉴 카렌스.
   - **타이어 V3.0**: 타이어 탭 자체 검색창(차종·사이즈 자동완성), 빠른 선택 칩, 세대 → 휠인치/트림(4본 동일 · 2+2 스태거드) 선택, `선택 규격` 요약 칩 + `호환 차종`, 실가격 없는 규격은 **참고가 배너 + 대표 사이즈 참고가**로 정직하게 표시, 카드별 `호환 대표 차종` 배지. 내장 데이터 `const TIRE_FIT`(인기 20종 · 29세대 · 89트림 · 50사이즈, 2026-12-30 조사).
   - **후기·질문**: 게시판 + 답글(댓글), `교체각 운영자` 파란 `운영자` 배지.
-- `hero-battery.jpg`, `og-image.png`(V3.0 · ?v=3-136), `favicon.svg`, `favicon.png` — 정적 자산.
+- `hero-battery.jpg`, `og-image.png`(V3.0 · ?v=3-137), `favicon.svg`, `favicon.png` — 정적 자산.
 - `functions/api/posts.js` — `GET /api/posts?kind=all|review|qna&category=all|battery|tire|etc&limit=30` (최신순, `comment_count` 포함), `POST /api/posts` (글 작성, 허니팟 `website` 차단).
 - `functions/api/posts/[id].js` — `DELETE /api/posts/:id` 본문 `{ "password": "..." }` 검증 후 글·답글 함께 삭제(불일치 403, 없음 404).
 - `functions/api/posts/[id]/comments.js` — `GET /api/posts/:id/comments` (오래된 순, `password_hash` 제외, `is_admin` 포함), `POST /api/posts/:id/comments` `{ nickname, body, password, adminKey?, website? }`.
