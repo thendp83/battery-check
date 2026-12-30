@@ -1263,9 +1263,10 @@ function matchQuery(car, q) {
     if (q.includes(k)) vals.forEach(x => terms.push(x));
   }
   if (terms.some(t => text.includes(t))) return true;
-  // 띄어쓰기 무시 검색: '뉴카렌스' → '뉴 카렌스' (2026-12-30)
+  // 띄어쓰기 무시 검색(한글 포함 질의만): '뉴카렌스' → '뉴 카렌스' (2026-12-30)
   const qc = q.replace(/\s+/g, '');
-  return qc.length > 0 && text.replace(/\s+/g, '').includes(qc);
+  if (!/[가-힣]/.test(qc)) return false;
+  return [car.model, car.name].join(' ').toLowerCase().replace(/\s+/g, '').includes(qc);
 }
 
 /* ───────────────────────── 렌더링 ───────────────────────── */
