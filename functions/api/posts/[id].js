@@ -76,6 +76,8 @@ export async function onRequest(context) {
       return json({ ok: false, error: '비밀번호가 일치하지 않아요.' }, 403);
     }
 
+    // v3.0: 답글(댓글)도 함께 삭제 (외래키 CASCADE 미적용 환경도 대비)
+    try { await env.DB.prepare('DELETE FROM comments WHERE post_id = ?').bind(id).run(); } catch (e) {}
     await env.DB.prepare('DELETE FROM posts WHERE id = ?').bind(id).run();
     return json({ ok: true, id });
   } catch (err) {

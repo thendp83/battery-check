@@ -50,6 +50,7 @@ function charLen(value) {
 }
 
 const SELECT_COLS = `id, kind, category, item_label, nickname, body,
+  (SELECT COUNT(*) FROM comments c WHERE c.post_id = posts.id) AS comment_count,
   strftime('%Y-%m-%dT%H:%M:%SZ', created_at) AS created_at`;
 
 async function handleGet(request, env) {
