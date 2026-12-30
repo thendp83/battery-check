@@ -72,7 +72,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 /* ── 상단 헤더 ───────────────────────────────────────── */
 .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:8px;height:60px;padding-top:0;padding-bottom:0}
-.brand{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;color:var(--ink)}
+.brand{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.5;white-space:nowrap;color:var(--ink);appearance:none;-webkit-appearance:none;font-family:inherit;border:0;background:transparent;padding:0;margin:0;border-radius:8px;cursor:pointer;transition:opacity .15s ease}
+.brand:active{opacity:.55}
+@media (hover:hover){.brand:hover{opacity:.72}}
 .brand-ico{flex-shrink:0;display:block;width:30px;height:17px}
 .ver{font-size:10.5px;font-weight:800;color:var(--blue-d);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:999px;padding:1px 6px;letter-spacing:.02em;line-height:1.4}
 .tabs{display:flex;flex-shrink:0;gap:4px;background:#EEF2F7;border-radius:12px;padding:4px}
@@ -491,11 +493,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 <body>
 <header class="topbar">
   <div class="wrap topbar-in">
-    <div class="brand">
+    <button type="button" class="brand" id="btn-home" aria-label="교체각 첫 화면으로" title="첫 화면으로">
       <svg class="brand-ico" width="30" height="17" viewBox="5 18 54 30" aria-hidden="true"><path d="M10 43 A22 22 0 0 1 54 43 Z" fill="#DBEAFE"/><path d="M10 43 A22 22 0 0 1 54 43" fill="none" stroke="#2563EB" stroke-width="6.5" stroke-linecap="round"/><line x1="7" y1="43" x2="57" y2="43" stroke="#2563EB" stroke-width="6.5" stroke-linecap="round"/><g stroke="#2563EB" stroke-linecap="round"><line x1="50" y1="32.5" x2="45.6" y2="35.1" stroke-width="4.2"/><line x1="32" y1="21.5" x2="32" y2="28.5" stroke-width="4.2"/><line x1="14" y1="32.5" x2="18.4" y2="35.1" stroke-width="4.2"/></g><line x1="32" y1="43" x2="43.5" y2="31.5" stroke="#1D4ED8" stroke-width="4.6" stroke-linecap="round"/><circle cx="32" cy="43" r="5.4" fill="#1D4ED8"/></svg>
       <span>교체각</span>
       <span class="ver">V2.3</span>
-    </div>
+    </button>
     <nav class="tabs" role="tablist" aria-label="화면 전환">
       <button type="button" class="tab active" id="tab-deals" role="tab" aria-selected="true">배터리</button>
       <button type="button" class="tab" id="tab-tires" role="tab" aria-selected="false">타이어</button>
@@ -2080,6 +2082,21 @@ document.getElementById('btn-apply').onclick = () => {
   const el = document.getElementById('results');
   setTimeout(() => { if (el && !el.hidden) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
 };
+/* ── 좌측 상단 교체각 로고: 언제 어디서든 첫 화면으로 ──────── */
+function goHome() {
+  // 1) 열린 모달·시트 닫기
+  state.filterOpen = false; state.specOpen = false;
+  // 2) 배터리(첫 화면) 탭 + 검색어·선택 차종·규격·필터 초기화
+  state = Object.assign({}, DEFAULTS, { view: 'deals', memberships: [] });
+  state.filterOpen = false; state.specOpen = false;
+  const defCar = DB.cars.find(c => c.id === state.carId);
+  if (defCar) state.maker = defCar.maker;
+  searchInput.value = ''; suggestEl.hidden = true; suggestEl.innerHTML = '';
+  renderAll();
+  if (document.activeElement && document.activeElement.tagName === 'INPUT') document.activeElement.blur();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.getElementById('btn-home').onclick = goHome;
 document.querySelectorAll('[data-quick-car]').forEach(b => { b.onclick = () => pickCar(b.dataset.quickCar); });
 document.querySelectorAll('[data-quick-spec]').forEach(b => { b.onclick = () => pickSpec(b.dataset.quickSpec); });
 document.querySelectorAll('[data-close]').forEach(el => { el.onclick = closeModals; });
