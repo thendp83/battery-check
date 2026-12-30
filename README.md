@@ -21,10 +21,13 @@
 
 ## 배포
 
-Cloudflare Pages 프로젝트 `gyochegak`이 이 저장소의 `main` 브랜치와 Git 연동되어 있습니다. 푸시하면 자동 배포됩니다.
-D1 데이터베이스: `gyochegak-db` (`34235757-666e-4414-9c38-ea1555b17865`), 바인딩 이름 `DB`.
+Cloudflare Pages 프로젝트 **`gyochegak`** 은 GitHub `thendp83/battery-check` 저장소의 **`cloudflare-pages` 브랜치**(이 폴더 내용, 고아 브랜치)와 Git 연동되어 있습니다. `cloudflare-pages` 브랜치에 푸시하면 자동 배포되고, 원본 GitHub Pages(`main` 브랜치)는 그대로 유지됩니다.
 
-wrangler를 쓰는 경우:
+- 라이브: https://gyochegak.pages.dev/
+- D1 데이터베이스: `gyochegak-db` (`34235757-666e-4414-9c38-ea1555b17865`), 바인딩 이름 `DB` (wrangler.toml에 정의, 대시보드 Bindings에 표시)
+- Cloudflare Web Analytics: 프로젝트 Metrics에서 활성화됨(배포본 HTML에 `static.cloudflareinsights.com/beacon.min.js` 자동 주입)
+
+wrangler를 쓰는 경우 (Direct Upload로 덮어쓰려면 먼저 Git 연동을 끊어야 함):
 
 ```bash
 wrangler d1 execute gyochegak-db --remote --file=schema.sql
