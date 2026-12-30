@@ -1,0 +1,18 @@
+# 교체각 — Cloudflare Pages + D1 게시판
+# 이 파일은 Cloudflare Pages(Git 연동) 빌드가 읽습니다. Direct Upload(wrangler pages deploy)에도 그대로 쓰입니다.
+name = "gyochegak"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-30"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "gyochegak-db"
+database_id = "34235757-666e-4414-9c38-ea1555b17865"
+
+# 프리뷰 배포(브랜치 미리보기)도 같은 D1을 바인딩
+[env.preview]
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "gyochegak-db"
+database_id = "34235757-666e-4414-9c38-ea1555b17865"
