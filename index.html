@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>교체각 — 배터리·타이어 실결제 비교</title>
-<meta name="description" content="교체각 — 배터리 129종·19개 제조사, 타이어 34종의 실결제 가격을 각 재보세요. L/R 극성·공구·폐배터리 반납 차액까지 합산한 최저가와 미끼 함정 10종 감시 (베타)">
+<meta name="description" content="교체각 — 배터리 129종·19개 제조사, 타이어 34종의 실결제 가격을 각 재보세요. L/R 극성·공구·폐배터리 반납 차액까지 합산한 최저가와 미끼 함정 10종 감시">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="교체각">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="교체각 — 실결제 가격, 각 재고 사세요">
-<meta property="og:description" content="교체각 — 배터리 129종·19개 제조사, 타이어 34종의 실결제 가격을 각 재보세요. L/R 극성·공구·폐배터리 반납 차액까지 합산한 최저가와 미끼 함정 10종 감시 (베타)">
+<meta property="og:description" content="교체각 — 배터리 129종·19개 제조사, 타이어 34종의 실결제 가격을 각 재보세요. L/R 극성·공구·폐배터리 반납 차액까지 합산한 최저가와 미끼 함정 10종 감시">
 <meta property="og:url" content="https://thendp83.github.io/battery-check/">
 <meta property="og:image" content="https://thendp83.github.io/battery-check/og-image.png?v=gyochegak">
 <meta property="og:image:type" content="image/png">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="교체각 — 실결제 가격, 각 재고 사세요 · 배터리 129종·타이어 34종·앞뒤 2+2">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="교체각 — 실결제 가격, 각 재고 사세요">
-<meta name="twitter:description" content="교체각 — 배터리 129종·19개 제조사, 타이어 34종의 실결제 가격을 각 재보세요. L/R 극성·공구·폐배터리 반납 차액까지 합산한 최저가와 미끼 함정 10종 감시 (베타)">
+<meta name="twitter:description" content="교체각 — 배터리 129종·19개 제조사, 타이어 34종의 실결제 가격을 각 재보세요. L/R 극성·공구·폐배터리 반납 차액까지 합산한 최저가와 미끼 함정 10종 감시">
 <meta name="twitter:image" content="https://thendp83.github.io/battery-check/og-image.png?v=gyochegak">
 <meta name="twitter:image:alt" content="교체각 — 실결제 가격, 각 재고 사세요 · 배터리 129종·타이어 34종·앞뒤 2+2">
 <meta name="theme-color" content="#F8FAFC">
@@ -75,7 +75,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .brand{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.5;white-space:nowrap;color:var(--ink);appearance:none;-webkit-appearance:none;font-family:inherit;border:0;background:transparent;padding:0;margin:0;border-radius:8px;cursor:pointer;transition:opacity .15s ease}
 .brand:active{opacity:.55}
 @media (hover:hover){.brand:hover{opacity:.72}}
-.brand-ico{flex-shrink:0;display:block;width:30px;height:17px}
+.brand-ico{flex-shrink:0;display:block;width:26px;height:26px}
 .ver{font-size:10.5px;font-weight:800;color:var(--blue-d);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:999px;padding:1px 6px;letter-spacing:.02em;line-height:1.4}
 .tabs{display:flex;flex-shrink:0;gap:4px;background:#EEF2F7;border-radius:12px;padding:4px}
 .tab{appearance:none;border:0;background:transparent;border-radius:9px;min-height:40px;padding:0 11px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap;letter-spacing:-.01em}
@@ -476,7 +476,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 }
 @media (max-width:380px){
   .brand{font-size:15px;gap:5px}
-  .brand-ico{width:26px;height:15px}
+  .brand-ico{width:24px;height:24px}
   .ver{font-size:10px;padding:1px 5px}
   .tabs{gap:3px;padding:3px}
   .tab{font-size:12px;padding:0 8px;min-height:38px}
@@ -494,7 +494,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 <header class="topbar">
   <div class="wrap topbar-in">
     <button type="button" class="brand" id="btn-home" aria-label="교체각 첫 화면으로" title="첫 화면으로">
-      <svg class="brand-ico" width="30" height="17" viewBox="5 18 54 30" aria-hidden="true"><path d="M10 43 A22 22 0 0 1 54 43 Z" fill="#DBEAFE"/><path d="M10 43 A22 22 0 0 1 54 43" fill="none" stroke="#2563EB" stroke-width="6.5" stroke-linecap="round"/><line x1="7" y1="43" x2="57" y2="43" stroke="#2563EB" stroke-width="6.5" stroke-linecap="round"/><g stroke="#2563EB" stroke-linecap="round"><line x1="50" y1="32.5" x2="45.6" y2="35.1" stroke-width="4.2"/><line x1="32" y1="21.5" x2="32" y2="28.5" stroke-width="4.2"/><line x1="14" y1="32.5" x2="18.4" y2="35.1" stroke-width="4.2"/></g><line x1="32" y1="43" x2="43.5" y2="31.5" stroke="#1D4ED8" stroke-width="4.6" stroke-linecap="round"/><circle cx="32" cy="43" r="5.4" fill="#1D4ED8"/></svg>
+      <svg class="brand-ico" width="26" height="26" viewBox="0 0 84 84" fill="none" aria-hidden="true"><path d="M 26 56 L 66 56 A 40 40 0 0 0 54.28 27.72 Z" fill="#DBEAFE"/><line x1="26" y1="56" x2="74" y2="56" stroke="#64748B" stroke-width="3.2" stroke-linecap="round"/><path d="M 66 56 A 40 40 0 0 0 54.28 27.72" stroke="#2563EB" stroke-width="3.4" stroke-linecap="round"/><circle cx="66" cy="56" r="2.8" fill="#2563EB"/><circle cx="54.28" cy="27.72" r="2.8" fill="#2563EB"/><g transform="translate(26,56) rotate(-45)"><path d="M -9 -14 C -3 -20, 10 -20, 17 -13 C 20 -10, 21 -7, 23 -6.8 L 54 -6.8 C 57.8 -6.8, 60.8 -3.8, 60.8 0 C 60.8 3.8, 57.8 6.8, 54 6.8 L 23 6.8 C 21 7, 20 10, 17 13 C 10 20, -3 20, -9 14 L -6 10 L 8.5 10 L 12 0 L 8.5 -10 L -6 -10 Z" fill="#2563EB"/></g><path d="M 26 42 L 38.1 49 L 38.1 63 L 26 70 L 13.9 63 L 13.9 49 Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/><circle cx="26" cy="56" r="5.3" fill="#FFFFFF"/></svg>
       <span>교체각</span>
       <span class="ver">V2.3</span>
     </button>
@@ -643,7 +643,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
     </div>
   </section>
 
-  <p class="footer">2026-12-29 기준 국내·수입 신형+구형 129종 · 33개 규격 배터리 실가격(다나와·에누리·네이버 쇼핑)과 타이어 34종(라벨·4본 시세) 기반.<br>실제 장착 전 보닛·트렁크 순정 라벨(Ah·L/R·AGM 여부)과 받침대 치수를 꼭 한 번 더 확인하세요.<br>교체각은 비공식 개인 프로젝트 · 베타 테스트 버전입니다. 현대·기아·제네시스·르노코리아·쉐보레·KG모빌리티·BMW·벤츠·아우디·폭스바겐·미니·렉서스·테슬라·볼보·포르쉐·토요타·혼다·포드·지프 등 상표는 각 소유자 명의이며 제조사·판매처와 무관합니다.<br>가격·규격은 공개 정보를 단순화한 스케치이니 실결제 전 판매처와 순정 라벨을 다시 확인하세요. ‘참고가’ 표시 규격은 실가격 미수집 항목입니다.</p>
+  <p class="footer">2026-12-29 기준 국내·수입 신형+구형 129종 · 33개 규격 배터리 실가격(다나와·에누리·네이버 쇼핑)과 타이어 34종(라벨·4본 시세) 기반.<br>실제 장착 전 보닛·트렁크 순정 라벨(Ah·L/R·AGM 여부)과 받침대 치수를 꼭 한 번 더 확인하세요.<br>교체각은 비공식 차량 소모품 가격 비교 서비스입니다. 현대·기아·제네시스·르노코리아·쉐보레·KG모빌리티·BMW·벤츠·아우디·폭스바겐·미니·렉서스·테슬라·볼보·포르쉐·토요타·혼다·포드·지프 등 상표는 각 소유자 명의이며 제조사·판매처와 무관합니다.<br>가격·규격은 공개 정보를 단순화한 스케치이니 실결제 전 판매처와 순정 라벨을 다시 확인하세요. ‘참고가’ 표시 규격은 실가격 미수집 항목입니다.</p>
 </main>
 
 <div id="filter-modal" class="modal" hidden>
