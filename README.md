@@ -5,11 +5,11 @@
 
 ## 구성
 
-- `index.html` — 교체각 **V3.0** (배터리 **137종** · 19개 제조사, 타이어 36종) + 상단 `[배터리 | 타이어 | 후기·질문 | 가이드]` 4탭.
-  - **배터리**: BMW Z4(G29 · AGM80·AGM95) 추가(137종), 미니 컨트리맨 R60(AGM70)·F60(AGM80), `다나와·네이버` 판매처 비교 줄, 뉴/올 뉴 카렌스.
+- `index.html` — 교체각 **V3.0** (배터리 **138종** · 19개 제조사, 타이어 36종) + 상단 `[배터리 | 타이어 | 후기·질문 | 가이드]` 4탭.
+  - **배터리**: BMW 5시리즈 G60(AGM70·48V MHEV, 12V 70Ah 전 트림 공통) 추가(138종), BMW Z4(G29 · AGM80·AGM95), 미니 컨트리맨 R60(AGM70)·F60(AGM80), `다나와·네이버` 판매처 비교 줄, 뉴/올 뉴 카렌스.
   - **타이어 V3.0**: 타이어 탭 자체 검색창(차종·사이즈 자동완성), 빠른 선택 칩, 세대 → 휠인치/트림(4본 동일 · 2+2 스태거드) 선택, `선택 규격` 요약 칩 + `호환 차종`, 실가격 없는 규격은 **참고가 배너 + 대표 사이즈 참고가**로 정직하게 표시, 카드별 `호환 대표 차종` 배지. 내장 데이터 `const TIRE_FIT`(인기 26종 · 38세대 · 127트림 · 56사이즈, 2026-12-31 조사). **215/55R18** 대표 6종 실가격(트랙스 U200 LTZ·코나 SX2·셀토스 SP3·XM3 18인치 공통) + 쉐보레 트랙스 U200·트랙스 크로스오버(2023~) 차종 매핑 추가. **245/45R19** 동일 4본 실가격 23종 추가(2026-12-31, 다나와·에누리 최저가, 2+2 전륜 3종 단가 재검증).
-  - **후기·질문**: 게시판 + 답글(댓글), `교체각 운영자` 파란 `운영자` 배지.
-- `hero-battery.jpg`, `og-image.png`(V3.0 · ?v=3-137), `favicon.svg`, `favicon.png` — 정적 자산.
+  - **후기·질문**: 게시판 + 답글(댓글), `교체각 운영자` 파란 `운영자` 배지, 목록 `↻ 새로고침` 버튼. 탭 전환 시 URL 해시(`#battery` · `#tire` · `#board` · `#guide`)를 `history.replaceState`로 동기화해 새로고침해도 그 탭을 유지(`#board`는 최신 `/api/posts` 자동 재조회).
+- `hero-battery.jpg`, `og-image.png`(V3.0 · ?v=3-138), `favicon.svg`, `favicon.png` — 정적 자산.
 - `functions/api/posts.js` — `GET /api/posts?kind=all|review|qna&category=all|battery|tire|etc&limit=30` (최신순, `comment_count` 포함), `POST /api/posts` (글 작성, 허니팟 `website` 차단).
 - `functions/api/posts/[id].js` — `DELETE /api/posts/:id` 본문 `{ "password": "..." }` 검증 후 글·답글 함께 삭제(불일치 403, 없음 404).
 - `functions/api/posts/[id]/comments.js` — `GET /api/posts/:id/comments` (오래된 순, `password_hash` 제외, `is_admin` 포함), `POST /api/posts/:id/comments` `{ nickname, body, password, adminKey?, website? }`.
